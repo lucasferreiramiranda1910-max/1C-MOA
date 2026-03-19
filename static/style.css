@@ -1,0 +1,859 @@
+/* CONFIGURAÇÃO GLOBAL */
+
+*{
+box-sizing:border-box;
+}
+
+body{
+background:#000000;
+font-family: Arial;
+color:#ffffff;
+margin:0;
+min-height:100vh;
+}
+
+html, body{
+height:100%;
+}
+
+/* ===== LAYOUT INICIAL ===== */
+
+.layout{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:80px;
+
+width:100%;
+min-height:100vh;
+}
+
+
+/* LOGO */
+
+.logo{
+width:300px;
+margin-top:-60px;
+}
+
+.logo img{
+width:100%;
+filter: drop-shadow(0px 0px 15px #2a6cff);
+}
+
+/* FUNDO DO PAINEL */
+
+/* FUNDO DO PAINEL */
+
+.bg-painel{
+
+background:
+linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.95)),
+url("/static/alunos_fundo.png");
+
+background-size:cover;
+background-position:center center;
+background-repeat:no-repeat;
+
+min-height:100vh;
+width:100%;
+
+}
+
+/* LOGO NO TOPO */
+
+.topo-logo{
+position:absolute;
+top:30px;
+left:40px;
+}
+
+.topo-logo img{
+width:80px;
+filter:drop-shadow(0px 0px 10px #2a6cff);
+}
+
+/* ========================= */
+/* BARRA SUPERIOR */
+/* ========================= */
+
+.barra-config{
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* ========================= */
+/* PAINEL CENTRAL */
+/* ========================= */
+
+.painel-centro{
+margin-top:120px;
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+}
+
+/* CARD */
+
+.card{
+background:#ffffff;
+color:#111;
+padding:40px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+width:500px;
+margin-top:20px;
+}
+
+/* BOTÕES */
+
+button{
+background:#0055ff;
+border:none;
+padding:12px 25px;
+margin:10px;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+transition:0.3s;
+}
+
+button:hover{
+background:#2a6cff;
+transform:scale(1.05);
+}
+
+/* INPUTS */
+
+input, textarea{
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+margin-bottom:12px;
+width:100%;
+}
+
+/* BOX */
+
+.box{
+background:#ffffff;
+color:#111;
+padding:40px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+text-align:center;
+width:500px;
+margin:auto;
+}
+
+/* CONTAINER */
+
+.container{
+display:flex;
+gap:40px;
+background:#ffffff;
+color:#111;
+padding:40px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+width:800px;
+}
+
+/* ========================= */
+/* APROVAÇÃO */
+/* ========================= */
+
+.bg-aprovacao{
+background:#000;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.box-aprovacao{
+background:white;
+color:#111;
+padding:60px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,0.7);
+text-align:center;
+width:500px;
+}
+
+.box-aprovacao h1{
+font-size:42px;
+margin-bottom:20px;
+}
+
+.box-aprovacao p{
+font-size:18px;
+opacity:0.9;
+}
+
+.relogio{
+font-size:70px;
+margin:20px;
+animation:girar 4s linear infinite;
+}
+
+@keyframes girar{
+0%{transform:rotate(0deg)}
+100%{transform:rotate(360deg)}
+}
+
+/* ========================= */
+/* QUADRO DE AVISOS */
+/* ========================= */
+
+.quadro-avisos{
+position:absolute;
+right:40px;
+top:140px;
+width:320px;
+background:#ffffff;
+color:#111;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+max-height:500px;
+overflow-y:auto;
+}
+
+.aviso{
+background:#f3f3f3;
+padding:12px;
+border-radius:10px;
+margin-top:10px;
+border-left:4px solid #004cff;
+}
+
+/* ========================= */
+/* BOAS VINDAS */
+/* ========================= */
+
+.boas-vindas{
+margin-top:120px;
+text-align:center;
+}
+
+.boas-vindas h1{
+font-size:36px;
+margin-bottom:5px;
+}
+
+.boas-vindas p{
+opacity:0.8;
+}
+
+/* ========================= */
+/* MURAL GLOBAL */
+/* ========================= */
+
+.mural-global{
+width:900px;
+margin-top:40px;
+margin-left:40px;
+background:#ffffff;
+color:#111;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+max-height:300px;
+overflow-y:auto;
+}
+
+/* POSTS */
+
+.mural-feed{
+max-width:900px;
+margin:auto;
+}
+
+.post{
+background:#f3f3f3;
+padding:15px;
+border-radius:10px;
+margin-bottom:10px;
+border-left:4px solid #004cff;
+}
+
+/* CHAT */
+
+.chat-global{
+width:900px;
+margin-left:40px;
+margin-top:20px;
+margin-bottom:40px;
+background:#ffffff;
+border-radius:12px;
+border:2px solid #004cff;
+padding:20px;
+}
+
+.chat-box{
+display:flex;
+gap:10px;
+width:100%;
+}
+
+.chat-box input{
+flex:1;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+background:white;
+color:#111;
+margin:0;
+}
+
+.chat-box button{
+padding:12px 20px;
+}
+
+/* ========================= */
+/* MENU CONFIGURAÇÕES */
+/* ========================= */
+
+.menu-config{
+position:relative;
+display:inline-block;
+}
+
+.botao-config{
+background:#004cff;
+border:none;
+padding:10px 20px;
+border-radius:10px;
+cursor:pointer;
+color:white;
+font-size:16px;
+transition:0.2s;
+}
+
+.botao-config:hover{
+background:#2a6cff;
+}
+
+/* DROPDOWN CENTRALIZADO */
+
+.dropdown-config{
+display:none;
+position:absolute;
+top:50px;
+right:0;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.5);
+flex-direction:column;
+align-items:center;
+gap:15px;
+min-width:220px;
+z-index:999;
+}
+
+.dropdown-config a{
+display:block;
+text-decoration:none;
+}
+
+/* BOTÕES DO MENU */
+
+.dropdown-config button{
+width:180px;
+text-align:center;
+background:#004cff;
+border:none;
+padding:12px;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-size:14px;
+transition:0.2s;
+}
+
+.dropdown-config button:hover{
+background:#2a6cff;
+}
+
+/* ABRIR MENU */
+
+.menu-config:hover .dropdown-config{
+display:flex;
+}
+
+/* ================================= */
+/* RESPONSIVO MOBILE */
+/* ================================= */
+
+@media (max-width:768px){
+
+.layout{
+flex-direction:column;
+gap:25px;
+padding:20px;
+}
+
+.container{
+flex-direction:column;
+width:90%;
+}
+
+.logo{
+width:160px;
+margin:auto;
+}
+
+.box,
+.card,
+.box-aprovacao{
+width:90%;
+margin:auto;
+}
+
+.quadro-avisos{
+position:relative;
+right:auto;
+top:auto;
+margin:20px auto;
+width:90%;
+}
+
+.mural-global{
+width:90%;
+margin:20px auto;
+}
+
+.chat-global{
+width:90%;
+margin:10px auto 40px auto;
+}
+
+.chat-box{
+flex-direction:column;
+}
+
+.chat-box button{
+width:100%;
+}
+
+.boas-vindas{
+margin-top:160px;
+}
+
+.barra-config{
+top:12px;
+right:15px;
+}
+
+/* CORREÇÃO DO FUNDO NO CELULAR */
+
+.bg-painel{
+background-position:center center;
+background-size:cover;
+}
+
+}
+
+/* ========================= */
+/* BARRA SUPERIOR NOVA */
+/* ========================= */
+
+.topo-barra{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 30px;
+background:transparent;
+z-index:1000;
+}
+
+/* MENU HAMBURGUER */
+
+.menu-hamburguer{
+font-size:30px;
+cursor:pointer;
+color:white;
+}
+
+/* LOGO CENTRAL */
+
+.logo-centro{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+}
+
+.logo-centro img{
+height:45px;
+filter:drop-shadow(0 0 10px #2a6cff);
+}
+
+/* ========================= */
+/* MENU LATERAL */
+/* ========================= */
+
+.menu-lateral{
+position:fixed;
+top:0;
+left:-260px;
+width:260px;
+height:100vh;
+background:#0a0a0a;
+padding-top:80px;
+display:flex;
+flex-direction:column;
+gap:10px;
+transition:left 0.3s ease;
+z-index:1200;
+box-shadow:4px 0 20px rgba(0,0,0,0.4);
+}
+
+.menu-lateral a{
+color:white;
+text-decoration:none;
+padding:14px 20px;
+font-size:16px;
+border-left:4px solid transparent;
+transition:0.2s;
+}
+
+.menu-lateral a:hover{
+background:#111827;
+border-left:4px solid #004cff;
+}
+
+/* celular */
+
+@media (max-width:768px){
+
+.menu-lateral{
+width:220px;
+left:-220px;
+padding-top:70px;
+}
+
+.menu-lateral a{
+font-size:15px;
+padding:13px 16px;
+}
+
+}
+
+/* ========================= */
+/* PAINEL DE ALUNOS */
+/* ========================= */
+
+.painel-alunos{
+max-width:1100px;
+margin:120px auto;
+padding:30px;
+background:rgba(0,0,0,0.75);
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,0.6);
+backdrop-filter:blur(6px);
+}
+
+.titulo{
+font-size:28px;
+margin-bottom:30px;
+text-align:center;
+}
+
+/* CARD DE ALUNO */
+
+.aluno-card{
+display:grid;
+grid-template-columns: 2fr 2fr 1fr 1fr;
+gap:30px;
+padding:18px;
+margin-bottom:15px;
+background:#111;
+border-radius:12px;
+border-left:4px solid #2a6cff;
+align-items:center;
+}
+
+/* TEXTO */
+
+.label{
+opacity:0.7;
+font-size:13px;
+margin-bottom:4px;
+}
+
+.valor{
+font-size:15px;
+font-weight:500;
+}
+
+/* ========================= */
+/* RESPONSIVO ALUNOS */
+/* ========================= */
+
+@media (max-width:768px){
+
+.aluno-card{
+grid-template-columns:1fr;
+gap:12px;
+}
+
+.label{
+font-size:12px;
+}
+
+.valor{
+font-size:14px;
+}
+
+.painel-alunos{
+margin:100px 15px;
+padding:20px;
+}
+
+}
+
+.botao-voltar{
+position:fixed;
+top:20px;
+left:20px;
+}
+
+.botao-voltar button{
+background:#004cff;
+border:none;
+padding:10px 20px;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-size:14px;
+transition:0.2s;
+}
+
+.botao-voltar button:hover{
+background:#2a6cff;
+}
+
+@media (max-width:768px){
+
+.botao-voltar{
+top:70px;
+left:15px;
+}
+
+}
+
+
+@media (max-width:768px){
+
+.topo-logo{
+top:10px;
+left:50%;
+transform:translateX(-50%);
+}
+
+.barra-config{
+margin-top:90px;
+}
+
+}
+
+/* ========================= */
+/* CRÉDITOS DO SITE */
+/* ========================= */
+
+.creditos-site{
+margin-top:40px;
+text-align:center;
+padding-bottom:40px;
+}
+
+.perfil-criador{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+margin-top:10px;
+}
+
+.foto-criador{
+width:70px;
+height:70px;
+border-radius:50%;
+border:2px solid #2a6cff;
+box-shadow:0 0 15px #2a6cff;
+}
+
+.redes-criador{
+margin-top:10px;
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+.redes-criador a{
+color:#2a6cff;
+text-decoration:none;
+font-weight:bold;
+}
+
+.redes-criador a:hover{
+text-decoration:underline;
+}
+
+/* ========================= */
+/* FUNDO AZUL ANIMADO */
+/* ========================= */
+
+.bg-animado::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background: radial-gradient(circle at center, rgba(0,60,255,0.3), transparent 60%);
+pointer-events:none;
+}
+
+/* FUNDO ESPAÇO */
+
+.fundo-space{
+
+background-image: url("/static/fundo_space.png");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+min-height:100vh;
+width:100%;
+
+position:relative;
+overflow-x:hidden;
+
+}
+
+/* BRILHO ANIMADO */
+
+.fundo-space::after{
+
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background: radial-gradient(circle at center, rgba(0,120,255,0.25), transparent 60%);
+
+animation: brilhoSpace 6s ease-in-out infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes brilhoSpace{
+
+0%{
+opacity:0.4;
+}
+
+50%{
+opacity:0.8;
+}
+
+100%{
+opacity:0.4;
+}
+
+}
+
+/* ========================= */
+/* AGENDAS */
+/* ========================= */
+
+.painel-agendas{
+
+max-width:800px;
+margin:140px auto;
+padding:30px;
+
+background:rgba(0,0,0,0.7);
+
+border-radius:20px;
+
+backdrop-filter:blur(8px);
+
+text-align:center;
+
+}
+
+.aula{
+
+background:#111;
+
+padding:15px;
+
+margin:10px 0;
+
+border-radius:10px;
+
+display:flex;
+
+justify-content:space-between;
+
+border-left:4px solid #2a6cff;
+
+}
+
+.aula-atual{
+
+background:#0a1d4d;
+
+border-left:4px solid #00ffcc;
+
+box-shadow:0 0 10px #2a6cff;
+
+}
+
+/* ========================= */
+/* PAINEL ONLINE */
+/* ========================= */
+
+.online-box{
+position:fixed;
+bottom:20px;
+right:20px;
+background:rgba(0,0,0,0.7);
+padding:10px 18px;
+border-radius:12px;
+backdrop-filter:blur(6px);
+color:white;
+font-size:14px;
+display:flex;
+align-items:center;
+gap:8px;
+border:1px solid #2a6cff;
+box-shadow:0 0 10px rgba(0,80,255,0.4);
+z-index:999;
+}
+
+.online-dot{
+width:10px;
+height:10px;
+background:#00ff7b;
+border-radius:50%;
+box-shadow:0 0 8px #00ff7b;
+}
+
+
+

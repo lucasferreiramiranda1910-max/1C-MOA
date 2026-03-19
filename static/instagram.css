@@ -1,0 +1,81 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+/* FUNDO INSTAGRAM */
+
+body{
+height:100vh;
+
+background: linear-gradient(
+45deg,
+#f09433,
+#e6683c,
+#dc2743,
+#cc2366,
+#bc1888
+);
+
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+}
+
+/* CONTAINER */
+
+.container{
+text-align:center;
+}
+
+/* CARD */
+
+.perfil{
+margin-top:20px;
+padding:40px;
+
+background:rgba(0,0,0,0.4);
+border-radius:20px;
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 0 30px rgba(0,0,0,0.4);
+}
+
+/* BOTÃO */
+
+.btn-abrir{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+
+background:white;
+color:#e1306c;
+
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+
+transition:0.3s;
+}
+
+.btn-abrir:hover{
+transform:scale(1.05);
+}
+
+/* VOLTAR */
+
+.btn-voltar{
+position:fixed;
+top:20px;
+left:20px;
+
+background:black;
+padding:10px 20px;
+border-radius:10px;
+color:white;
+text-decoration:none;
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Painel MASTER</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body class="bg-painel">
+
+<!-- LOGO -->
+<div class="topo-logo">
+<img src="/static/logo.png">
+</div>
+
+
+<!-- BARRA SUPERIOR -->
+
+<div class="barra-config">
+
+<a href="/painel?user={{nome}}">
+<button>Painel</button>
+</a>
+
+<a href="/painel_master?user={{nome}}">
+<button>MASTER</button>
+</a>
+
+</div>
+
+
+<!-- CONTEÚDO -->
+
+<div class="painel-centro">
+
+<h1>Painel MASTER</h1>
+
+<h2>Alunos aguardando aprovação</h2>
+
+
+{% for aluno in pendentes %}
+
+<div class="card">
+
+<h3>{{ aluno.nome }}</h3>
+
+<p>Telefone: {{ aluno.telefone }}</p>
+
+
+<a href="{{ url_for('aprovar', nome=aluno.nome|urlencode) }}?user={{nome}}">
+<button>APROVAR</button>
+</a>
+
+
+<a href="{{ url_for('reprovar', nome=aluno.nome|urlencode) }}?user={{nome}}">
+<button style="background:red">REPROVAR</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+
+{% if pendentes|length == 0 %}
+
+<div class="card">
+
+<h3>Nenhum aluno aguardando aprovação</h3>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

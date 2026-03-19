@@ -1,0 +1,113 @@
+[
+    {
+        "nome": "Lucas Ferreira Miranda",
+        "telefone": "15 99674-5253",
+        "senha": "bolinha2022",
+        "aprovado": true,
+        "cargo": "DONO",
+        "membro_desde": "13/03/2026",
+        "ultima_visualizacao": "19/03/2026 10:23",
+        "online": true,
+        "tempo_site": "6 dias",
+        "last_seen": null
+    },
+    {
+        "nome": "Nicolas Rodrigues Luchezi Mariano",
+        "telefone": "15 999127-0966",
+        "senha": "gafanhoto",
+        "aprovado": true,
+        "cargo": "ALUNO",
+        "membro_desde": "13/03/2026",
+        "ultima_visualizacao": "Nunca",
+        "online": false,
+        "tempo_site": "6 dias"
+    },
+    {
+        "nome": "Lucas Gabriel dos Santos ",
+        "telefone": "15997865319",
+        "senha": "072010",
+        "aprovado": true,
+        "cargo": "ALUNO",
+        "membro_desde": "13/03/2026",
+        "ultima_visualizacao": "Nunca",
+        "online": false,
+        "tempo_site": "6 dias"
+    },
+    {
+        "nome": "Gabriel Silva de Oliveira",
+        "telefone": "15 996796847",
+        "senha": "22we8879",
+        "aprovado": true,
+        "cargo": "ALUNO",
+        "membro_desde": "13/03/2026",
+        "ultima_visualizacao": "Nunca",
+        "online": false,
+        "tempo_site": "6 dias"
+    },
+    {
+        "nome": "Brenda Sabbo",
+        "telefone": "15991354300",
+        "senha": "152708",
+        "aprovado": true,
+        "cargo": "ALUNO",
+        "membro_desde": "13/03/2026",
+        "ultima_visualizacao": "14/03/2026 15:53",
+        "online": true,
+        "tempo_site": "6 dias"
+    },
+    {
+        "nome": "Brenda Gomes ",
+        "telefone": "15981624722",
+        "senha": "brehgomes090824",
+        "aprovado": true,
+        "cargo": "MASTER",
+        "membro_desde": "13/03/2026",
+        "ultima_visualizacao": "Nunca",
+        "online": false,
+        "tempo_site": "6 dias"
+    },
+    {
+        "nome": "maria cecilia dantas rodrigues ",
+        "telefone": "15991739231",
+        "senha": "ceciliao09@",
+        "aprovado": true,
+        "cargo": "ALUNO",
+        "membro_desde": "13/03/2026",
+        "ultima_visualizacao": "13/03/2026 15:43",
+        "online": true,
+        "tempo_site": "6 dias"
+    },
+    {
+        "nome": "Lucas Gabriel Duarte ",
+        "telefone": "991911771",
+        "senha": "jacaredecamisa",
+        "aprovado": true,
+        "cargo": "ALUNO",
+        "membro_desde": "13/03/2026",
+        "ultima_visualizacao": "Nunca",
+        "online": false,
+        "tempo_site": "6 dias"
+    },
+    {
+        "nome": "11",
+        "telefone": "11",
+        "senha": "11",
+        "aprovado": true,
+        "cargo": "MASTER",
+        "membro_desde": "13/03/2026",
+        "ultima_visualizacao": "13/03/2026 16:43",
+        "online": true,
+        "tempo_site": "6 dias"
+    },
+    {
+        "nome": "Karolyne ",
+        "telefone": "15991057762",
+        "senha": "filhas123",
+        "aprovado": true,
+        "cargo": "MASTER",
+        "membro_desde": "13/03/2026",
+        "ultima_visualizacao": "Nunca",
+        "online": false,
+        "tempo_site": "6 dias"
+    }
+]

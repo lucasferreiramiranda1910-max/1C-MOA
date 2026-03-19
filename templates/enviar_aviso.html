@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Enviar Aviso</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body class="bg-painel">
+
+<div class="topo-logo">
+<img src="/static/logo.png">
+</div>
+
+<div class="painel-centro">
+
+<h1>📢 Enviar Aviso</h1>
+
+<div class="card">
+
+<form action="/mandar_aviso?user={{nome}}" method="POST">
+
+<textarea name="aviso" placeholder="Digite o aviso..." required></textarea>
+
+<br><br>
+
+<button type="submit">Enviar Aviso</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
+
+<head>
+
+<title>...</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>

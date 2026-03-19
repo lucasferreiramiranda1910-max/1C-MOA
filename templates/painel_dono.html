@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Painel DONO</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body class="bg-animado">
+
+<div class="topo-logo">
+<img src="/static/logo.png">
+</div>
+
+<div class="painel-centro">
+
+<h1>Painel do DONO</h1>
+
+<div class="lista-alunos">
+
+{% for u in usuarios %}
+
+<div class="card">
+
+<h3>{{ u.nome }}</h3>
+
+<p>Cargo: {{ u.cargo }}</p>
+
+<p>Status: {{ "Aprovado" if u.aprovado else "Pendente" }}</p>
+
+<div class="admin-botoes">
+
+<a href="/remover_master/{{u.nome}}?user={{nome}}">
+<button>REMOVER MASTER</button>
+</a>
+
+<a href="/promover/{{u.nome}}?user={{nome}}">
+<button>TORNAR MASTER</button>
+</a>
+
+<a href="/expulsar/{{u.nome}}?user={{nome}}">
+<button style="background:red">EXPULSAR</button>
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

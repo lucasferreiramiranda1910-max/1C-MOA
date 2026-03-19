@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Painel - Sala 1C</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="/static/style.css">
+
+<style>
+
+html, body{
+height:100%;
+}
+
+/* PAINEL ONLINE */
+
+.online-box{
+
+position:fixed;
+bottom:20px;
+right:20px;
+
+background:rgba(0,0,0,0.7);
+
+padding:10px 18px;
+
+border-radius:12px;
+
+backdrop-filter:blur(6px);
+
+color:white;
+
+font-size:14px;
+
+display:flex;
+align-items:center;
+gap:8px;
+
+border:1px solid #2a6cff;
+
+box-shadow:0 0 10px rgba(0,80,255,0.4);
+
+z-index:999;
+
+}
+
+/* bolinha */
+
+.online-dot{
+
+width:10px;
+height:10px;
+
+background:#00ff7b;
+
+border-radius:50%;
+
+box-shadow:0 0 8px #00ff7b;
+
+}
+
+/* MODAL LOGOUT */
+
+.logout-modal{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.6);
+
+display:none;
+
+align-items:center;
+justify-content:center;
+
+z-index:2000;
+
+}
+
+.logout-box{
+
+background:#111;
+
+padding:30px;
+
+border-radius:15px;
+
+text-align:center;
+
+border:1px solid #2a6cff;
+
+box-shadow:0 0 20px rgba(0,80,255,0.5);
+
+}
+
+.logout-buttons{
+
+margin-top:20px;
+
+display:flex;
+gap:15px;
+justify-content:center;
+
+}
+
+.logout-buttons button{
+
+padding:10px 18px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+.logout-confirm{
+background:#ff3b3b;
+color:white;
+}
+
+.logout-cancel{
+background:#2a6cff;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body class="bg-painel">
+
+<!-- BARRA SUPERIOR -->
+
+<div class="topo-barra">
+
+<!-- MENU 3 BARRAS -->
+<div class="menu-hamburguer" onclick="toggleMenu()">☰</div>
+
+<!-- LOGO CENTRAL -->
+<div class="logo-centro">
+<img src="/static/logo.png" alt="Logo Sala 1C">
+</div>
+
+<!-- CONFIGURAÇÕES -->
+<div class="barra-config">
+
+<div class="menu-config">
+
+<button class="botao-config">⚙️</button>
+
+<div class="dropdown-config">
+
+<a href="/painel?user={{nome}}">
+<button>🏠 Painel</button>
+</a>
+
+{% if cargo == "MASTER" or cargo == "DONO" %}
+<a href="/painel_master?user={{nome}}">
+<button>🛠 MASTER</button>
+</a>
+{% endif %}
+
+{% if cargo == "MASTER" or cargo == "DONO" %}
+<a href="/enviar_aviso?user={{nome}}">
+<button>📢 Enviar Avisos</button>
+</a>
+{% endif %}
+
+{% if cargo == "DONO" %}
+<a href="/painel_dono?user={{nome}}">
+<button>👑 DONO</button>
+</a>
+{% endif %}
+
+<!-- BOTÃO SAIR ADICIONADO -->
+<button onclick="abrirLogout()">🚪 Sair</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MENU LATERAL -->
+
+<div id="menu-lateral" class="menu-lateral">
+
+<a href="/alunos?user={{nome}}">🧑‍🎓 ALUNOS</a>
+
+<a href="/agendas?user={{nome}}">📅 AGENDAS</a>
+
+</div>
+
+<!-- BOAS VINDAS -->
+
+<div class="boas-vindas">
+
+<h1>👋 Bem-vindo (A), {{nome.split()[0]}}</h1>
+
+<p>Painel da Sala 1C</p>
+
+</div>
+
+<!-- QUADRO DE AVISOS -->
+
+<div class="quadro-avisos">
+
+<h2>📢 Avisos</h2>
+
+{% if avisos %}
+
+{% for aviso in avisos %}
+
+<div class="aviso">
+<p>{{ aviso.texto }}</p>
+<small>{{ aviso.data }}</small>
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>Nenhum aviso ainda.</p>
+
+{% endif %}
+
+</div>
+
+<!-- MURAL GLOBAL -->
+
+<div class="mural-global">
+
+<h2>💬 Mural Global da Sala</h2>
+
+<div class="mural-feed">
+
+{% if mural %}
+
+{% for post in mural %}
+
+<div class="post">
+<strong>{{post.autor}}:</strong>
+<p>{{post.texto}}</p>
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>Nenhuma mensagem ainda.</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- CHAT GLOBAL -->
+
+<div class="chat-global">
+
+<form action="/enviar_mensagem?user={{nome}}" method="POST" class="chat-box">
+
+<input
+name="mensagem"
+placeholder="Escreva uma mensagem no mural..."
+required
+>
+
+<button type="submit">Enviar</button>
+
+</form>
+
+</div>
+
+<!-- PAINEL ONLINE ADICIONADO -->
+
+<div class="online-box">
+
+<span class="online-dot"></span>
+
+<span id="online-count">0</span> online
+
+</div>
+
+<!-- MODAL LOGOUT ADICIONADO -->
+
+<div id="logout-modal" class="logout-modal">
+
+<div class="logout-box">
+
+<h3>Tem certeza que deseja sair?</h3>
+
+<div class="logout-buttons">
+
+<button class="logout-confirm" onclick="confirmarLogout()">Confirmar</button>
+
+<button class="logout-cancel" onclick="fecharLogout()">Negar</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SCRIPT MENU -->
+
+<script>
+
+let menuAberto = false;
+
+function toggleMenu(){
+
+let menu = document.getElementById("menu-lateral");
+
+if(menuAberto){
+menu.style.left = "-260px";
+menuAberto = false;
+}else{
+menu.style.left = "0";
+menuAberto = true;
+}
+
+}
+
+/* ATUALIZAR ONLINE */
+
+function atualizarOnline(){
+
+fetch("/online_count")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+document.getElementById("online-count").innerText = data.online;
+
+});
+
+}
+
+setInterval(atualizarOnline,3000);
+
+atualizarOnline();
+
+/* LOGOUT */
+
+function abrirLogout(){
+document.getElementById("logout-modal").style.display="flex";
+}
+
+function fecharLogout(){
+document.getElementById("logout-modal").style.display="none";
+}
+
+function confirmarLogout(){
+window.location.href="/logout?user={{nome}}";
+}
+
+/* FECHAR MENU AO CLICAR FORA */
+
+document.addEventListener("click", function(event){
+
+let menu = document.getElementById("menu-lateral");
+let botao = document.querySelector(".menu-hamburguer");
+
+if(
+menuAberto &&
+!menu.contains(event.target) &&
+!botao.contains(event.target)
+){
+menu.style.left = "-260px";
+menuAberto = false;
+}
+
+});
+
+</script>
+
+</body>
+</html>

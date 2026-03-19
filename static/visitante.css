@@ -1,0 +1,106 @@
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* FUNDO */
+body{
+font-family: Arial;
+color:white;
+min-height:100vh;
+
+background: radial-gradient(circle at center, #001133, #000000);
+overflow-x:hidden;
+}
+
+/* LUZ */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background: radial-gradient(circle, rgba(0,120,255,0.25), transparent 60%);
+animation: glow 8s infinite;
+z-index:0;
+}
+
+@keyframes glow{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+/* CONTAINER */
+.container{
+position:relative;
+z-index:2;
+
+max-width:900px;
+margin:100px auto;
+padding:40px;
+
+background:rgba(0,0,0,0.6);
+border-radius:20px;
+backdrop-filter:blur(10px);
+text-align:center;
+}
+
+/* CARDS */
+.card{
+background:white;
+color:#111;
+padding:25px;
+border-radius:15px;
+margin-top:15px;
+
+opacity:0;
+transform:translateY(20px);
+transition:0.5s;
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* BOTÃO */
+.btn-discord{
+display:inline-block;
+margin-top:10px;
+padding:10px 20px;
+background:#004cff;
+color:white;
+border-radius:10px;
+text-decoration:none;
+}
+
+.btn-insta{
+display:inline-block;
+margin-top:10px;
+padding:12px 25px;
+border-radius:12px;
+
+background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+color:white;
+text-decoration:none;
+font-weight:bold;
+
+transition:0.3s;
+}
+
+.btn-insta:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px rgba(255,0,150,0.5);
+}
+
+.botoes{
+display:flex;
+gap:15px; /* espaço entre os botões */
+align-items:center;
+justify-content:center;
+margin-top:20px;
+}

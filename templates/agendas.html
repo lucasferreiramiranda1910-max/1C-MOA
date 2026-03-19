@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Agendas - Sala 1C</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body class="bg-animado">
+
+<div class="topo-barra">
+
+<div class="menu-hamburguer" onclick="toggleMenu()">☰</div>
+
+<div class="logo-centro">
+<img src="/static/logo.png">
+</div>
+
+</div>
+
+<div id="menu-lateral" class="menu-lateral">
+<a href="/painel?user={{nome}}">🏠 PAINEL</a>
+<a href="/alunos?user={{nome}}">🧑‍🎓 ALUNOS</a>
+<a href="/agendas?user={{nome}}">📅 AGENDAS</a>
+</div>
+
+
+<div class="painel-agendas">
+
+<h1>📅 Agenda Semanal</h1>
+
+<div id="agenda-box"></div>
+
+</div>
+
+
+<script>
+
+const horarios = {
+
+1: [
+["Língua Portuguesa","14:30","15:20"],
+["Língua Portuguesa","15:20","16:10"],
+["Redação e Leitura","16:20","17:10"],
+["Redação e Leitura","17:10","18:00"],
+["Projeto de Vida","18:00","18:50"],
+["Intervalo","18:50","19:50"],
+["Educação Financeira","19:50","20:40"],
+["Educação Financeira","20:40","21:30"]
+],
+
+2: [
+["Filosofia","14:30","15:20"],
+["Biologia","15:20","16:10"],
+["Biologia","16:20","17:10"],
+["Orientação de Estudo - Matemática","17:10","18:00"],
+["Orientação de Estudo - Português","18:00","18:50"],
+["Intervalo","18:50","19:50"],
+["Educação Física","19:50","20:40"],
+["Educação Física","20:40","21:30"]
+],
+
+3: [
+["Geografia","14:30","15:20"],
+["Geografia","15:20","16:10"],
+["História","16:20","17:10"],
+["Matemática","17:10","18:00"],
+["Matemática","18:00","18:50"],
+["Intervalo","18:50","19:50"],
+["Língua Inglesa","19:50","20:40"],
+["Língua Inglesa","20:40","21:30"]
+],
+
+4: [
+["Eletivas","14:30","15:20"],
+["Eletivas","15:20","16:10"],
+["Língua Portuguesa","16:20","17:10"],
+["Língua Portuguesa","17:10","18:00"],
+["Filosofia","18:00","18:50"],
+["Intervalo","18:50","19:50"],
+["Matemática","19:50","20:40"],
+["Matemática","20:40","21:30"]
+],
+
+5: [
+["História","14:30","15:20"],
+["Química","15:20","16:10"],
+["Química","16:20","17:10"],
+["Física","17:10","18:00"],
+["Física","18:00","18:50"],
+["Intervalo","18:50","19:50"],
+["Arte","19:50","20:40"],
+["Arte","20:40","21:30"]
+]
+
+};
+
+
+function atualizarAgenda(){
+
+let hoje = new Date().getDay();
+let agora = new Date();
+
+let hora = agora.getHours().toString().padStart(2,'0') + ":" + agora.getMinutes().toString().padStart(2,'0');
+
+let box = document.getElementById("agenda-box");
+
+box.innerHTML="";
+
+if(!horarios[hoje]){
+
+box.innerHTML="<p>Hoje não há aula.</p>";
+return;
+
+}
+
+horarios[hoje].forEach(aula=>{
+
+let ativo = (hora >= aula[1] && hora <= aula[2]);
+
+box.innerHTML += `
+<div class="aula ${ativo ? 'aula-atual' : ''}">
+<strong>${aula[0]}</strong>
+<span>${aula[1]} - ${aula[2]}</span>
+</div>
+`;
+
+});
+
+}
+
+setInterval(atualizarAgenda,1000);
+atualizarAgenda();
+
+
+let menuAberto=false;
+
+function toggleMenu(){
+
+let menu=document.getElementById("menu-lateral");
+
+if(menuAberto){
+menu.style.left="-260px";
+menuAberto=false;
+}else{
+menu.style.left="0";
+menuAberto=true;
+}
+
+}
+
+</script>
+
+</body>
+</html>
